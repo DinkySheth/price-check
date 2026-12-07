@@ -1,4 +1,4 @@
-"""Phase 7: golden scenarios from BUILD_INSTRUCTIONS section 9 and Appendix B."""
+"""Golden scenarios: exact expected results for the fixture order."""
 
 import json
 from datetime import date

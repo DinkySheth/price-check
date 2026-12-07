@@ -1,4 +1,4 @@
-"""Formula prices (BUILD_INSTRUCTIONS sections 4.3 and 4.4)."""
+"""Formula prices: reference month, index formula, FX formula and collar."""
 
 from __future__ import annotations
 

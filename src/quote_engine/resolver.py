@@ -1,6 +1,6 @@
 """Resolve the contract terms in force on a date by applying amendments clause by clause.
 
-Rules (BUILD_INSTRUCTIONS section 3.3):
+Rules for applying amendments:
 - an amendment applies when ``effective <= on_date``; amendments apply in ascending
   effective order, list order breaking ties;
 - a change to an existing clause replaces only the listed fields (lists as a whole);
