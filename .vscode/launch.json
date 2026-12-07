@@ -1,0 +1,47 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Quote (test fixtures)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "quote_engine",
+      "args": [
+        "quote",
+        "--order", "tests/fixtures/order.json",
+        "--contract", "tests/fixtures/contract.json",
+        "--index", "tests/fixtures/index_series.json",
+        "--history", "tests/fixtures/order_history.json"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Terms on date",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "quote_engine",
+      "args": ["terms", "--contract", "tests/fixtures/contract.json", "--date", "2026-06-10"],
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Validate fixtures",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "quote_engine",
+      "args": [
+        "validate",
+        "--contract", "tests/fixtures/contract.json",
+        "--index", "tests/fixtures/index_series.json",
+        "--history", "tests/fixtures/order_history.json",
+        "--order", "tests/fixtures/order.json"
+      ],
+      "cwd": "${workspaceFolder}",
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" },
+      "console": "integratedTerminal"
+    }
+  ]
+}

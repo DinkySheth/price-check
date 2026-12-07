@@ -1,0 +1,90 @@
+{
+  "id": "MSA-HPE-KMA-2026-007",
+  "buyer": "Halden Precision Engineering Pvt. Ltd.",
+  "supplier": "Kaveri Metals & Alloys Ltd.",
+  "currency": "INR",
+  "items": {
+    "HRC-2.5": {"name": "Hot-Rolled Steel Coil 2.5 mm", "unit": "tonne"},
+    "CUB-50":  {"name": "Electrolytic Copper Busbar 50x6", "unit": "kg"}
+  },
+  "base": {
+    "id": "MSA",
+    "effective": "2026-01-01",
+    "clauses": {
+      "2.2": {
+        "type": "renewal", "title": "Auto-renewal",
+        "term_end": "2026-12-31", "notice_days": 90, "renew_months": 12
+      },
+      "7.1": {
+        "type": "formula_price", "title": "Steel coil price formula", "applies_to": ["HRC-2.5"],
+        "base_price": 56000, "base_index": 100, "index_series": "HBI",
+        "adjust_months": [1, 4, 7, 10], "lag_months": 1, "collar_pct": 20
+      },
+      "7.2": {
+        "type": "fx_formula_price", "title": "Copper busbar price formula", "applies_to": ["CUB-50"],
+        "commodity_series": "LME_CU_USD_T", "fx_series": "USDINR", "divisor": 1000,
+        "premium_per_unit": 42, "adjust_months": [1,2,3,4,5,6,7,8,9,10,11,12], "lag_months": 1
+      },
+      "8.1": {
+        "type": "volume_discount", "title": "Steel coil volume discount", "applies_to": ["HRC-2.5"],
+        "period": "calendar_quarter", "stack_group": "volume",
+        "tiers": [
+          {"min_qty": 300, "discount_pct": 2.0},
+          {"min_qty": 600, "discount_pct": 3.5},
+          {"min_qty": 1000, "discount_pct": 5.0}
+        ]
+      },
+      "8.2": {
+        "type": "volume_discount", "title": "Copper busbar volume discount", "applies_to": ["CUB-50"],
+        "period": "calendar_month", "stack_group": "volume",
+        "tiers": [
+          {"min_qty": 2000, "discount_pct": 1.5},
+          {"min_qty": 5000, "discount_pct": 3.0}
+        ]
+      },
+      "9.1": {
+        "type": "aggregate_rebate", "title": "Annual aggregate rebate", "applies_to": "all",
+        "period": "calendar_year", "threshold_value": 100000000, "rebate_pct": 1.0, "retroactive": true,
+        "conditions": "Conditional on no undisputed invoice overdue by more than 30 days at year end (Clause 9.3). Settled by credit note within 60 days after year end."
+      },
+      "10.2": {
+        "type": "payment_discount", "title": "Early payment discount", "applies_to": "all",
+        "discount_pct": 1.5, "pay_within_days": 10
+      }
+    }
+  },
+  "amendments": [
+    {
+      "id": "Amendment 1",
+      "effective": "2026-04-01",
+      "changes": {
+        "7.2": {"premium_per_unit": 38},
+        "8.2": {
+          "tiers": [
+            {"min_qty": 1500, "discount_pct": 1.5},
+            {"min_qty": 4000, "discount_pct": 3.0}
+          ]
+        }
+      }
+    },
+    {
+      "id": "Amendment 2",
+      "effective": "2026-07-01",
+      "changes": {
+        "7.1": {"collar_pct": 15},
+        "9.1": {"threshold_value": 90000000, "rebate_pct": 1.25}
+      }
+    },
+    {
+      "id": "Amendment 3",
+      "effective": "2026-10-15",
+      "changes": {
+        "8.5": {
+          "type": "time_limited_discount", "title": "Festive promotion", "applies_to": ["HRC-2.5"],
+          "stack_group": "volume", "discount_pct": 3.0, "min_order_qty": 300,
+          "valid_from": "2026-10-15", "valid_to": "2026-12-10"
+        }
+      }
+    }
+  ]
+}

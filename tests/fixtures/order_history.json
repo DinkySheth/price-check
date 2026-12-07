@@ -1,0 +1,8 @@
+[
+  {"order_id": "PO-2601", "date": "2026-01-14", "item": "HRC-2.5", "qty": 280,  "net_value": 15680000.00},
+  {"order_id": "PO-2602", "date": "2026-03-09", "item": "CUB-50",  "qty": 3000, "net_value": 2651700.00},
+  {"order_id": "PO-2603", "date": "2026-04-21", "item": "HRC-2.5", "qty": 350,  "net_value": 19976320.00},
+  {"order_id": "PO-2604", "date": "2026-07-07", "item": "HRC-2.5", "qty": 260,  "net_value": 16161600.00},
+  {"order_id": "PO-2605", "date": "2026-10-06", "item": "HRC-2.5", "qty": 200,  "net_value": 12880000.00},
+  {"order_id": "PO-2606", "date": "2026-11-04", "item": "CUB-50",  "qty": 2000, "net_value": 1912480.00}
+]
